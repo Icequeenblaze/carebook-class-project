@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import Doctor from '../models/doctorModels.js'
 // import { ApiError } from '../utils/ApiError.js';
-// import { sendEmail } from '../utils/sendEmail.js';
+import { sendEmail } from '../utils/sendEmail.js';
 
 const signToken = (user) =>
   jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
@@ -90,17 +90,18 @@ export async function forgotPassword(req, res) {
     user.resetTokenExpires = new Date(Date.now() + 30 * 60 * 1000);
     await user.save();
     const link = `${process.env.CLIENT_URL}/reset-password/${token}`;
-    // await sendEmail({
-    //   to: user.email,
-    //   subject: 'Reset your CareBook password',
-    //   text: `Use this link within 30 minutes to reset your password:\n${link}`,
-    // });
+    await sendEmail({
+      to: user.email,
+      subject: 'Reset your CareBook password',
+      text: `Use this link within 30 minutes to reset your password:\n${link}`,
+    });
   }
   res.json({ message: 'If that email has an account, a reset link is on its way' });
 }
 
 // POST /api/auth/reset-password/:token
 export async function resetPassword(req, res) {
+  console.log('resetting password')
   const password = requireString(req.body.password, 'Password');
   const user = await User.findOne({
     resetTokenHash: hashToken(req.params.token),
@@ -111,5 +112,6 @@ export async function resetPassword(req, res) {
   user.resetTokenHash = undefined;
   user.resetTokenExpires = undefined;
   await user.save();
+  console.log("password updated")
   res.json({ message: 'Password updated. You can now log in' });
 }
