@@ -1,5 +1,5 @@
 import React from 'react'
-import {Link, NavLink} from "react-router-dom"
+import {Link, NavLink, Outlet} from "react-router-dom"
 import logo from "../../../assets/logo/logo.svg"
 import { useState } from 'react'
 import { IoClose } from "react-icons/io5";
@@ -35,9 +35,9 @@ const ASIDEMENUS = {
         heading: "Doctor workspace",
         items: [
              {to: "/doctor", label: "Overview", icon: CiHome},
-            {to: "/doctors/schedule", label: "Schedule", icon: CiCalendar},
+            {to: "/doctor/schedule", label: "Schedule", icon: CiCalendar},
             {to: "/doctor/profile", label: "Profile & availability", icon: FaRegClock},
-              {to: "/doctor/notes", label: "Visit notes", icon: BsFileEarmarkTextFill},
+            //   {to: "/doctor/notes", label: "Visit notes", icon: BsFileEarmarkTextFill},
             {to: "/doctor/earnings", label: "Earnings", icon: GiMoneyStack },
               
         ]
@@ -106,7 +106,7 @@ function DashboardLayout({role}) {
             
         </aside>
         <main className="dash-main">
-
+            <Outlet />
         </main>
     </div>
   )

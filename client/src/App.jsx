@@ -1,6 +1,5 @@
-
 import './App.css'
-import { Routes, Route, Navigate, Outlet} from 'react-router-dom'
+import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Login from './pages/Login'
@@ -9,40 +8,43 @@ import NotFound from './pages/NotFound'
 import ResetPassword from './pages/ResetPassword'
 import ForgotPassword from './pages/ForgotPassword'
 import HomePage from './pages/Home'
-import AdminDashboard from './pages/Dashboards/AdminDashboard'
-import PatientDashboard from './pages/Dashboards/PatientDashboard'
-import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
+// import AdminDashboard from './pages/dashboards/AdminDashboard'
+// // import PatientDashboard from './pages/dashboards/PatientDashboard'
+// import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
 import { useAuth } from './context/AuthContext'
-import ProtectedRoute  from "./components/ProtectedRoute"
-import DashboardLayout from './pages/Dashboards/layout/DashboardLayout.jsx'
+import ProtectedRoute from "./components/ProtectedRoute"
+import DashboardLayout from './pages/dashboards/layout/DashboardLayout.jsx'
 import "./App.css";
+import { PatientOverview, PatientAppointments, PatientNotes, PatientPayments } from './pages/Dashboards/PatientDashboard.jsx'
+import { DoctorEarnings, DoctorOverview, DoctorProfilePage, DoctorSchedule } from './pages/dashboards/DoctorDashboard.jsx'
+import Doctors from './pages/Doctors.jsx'
 
 function DashboardRedirect() {
-  const {user} = useAuth();
+  const { user } = useAuth();
   return <Navigate to={`/${user.role}`} replace />
 }
 
 function PublicLayout() {
   return (
     <>
-    <Header />
-    <main className="container">
-      <Outlet />
+      <Header />
+      <main className="container">
+        <Outlet />
+      </main>
       <Footer />
-    </main>
-
     </>
   );
 }
 
 function App() {
 
-return (
+  return (
     <>
       <Routes>
         {/*Wrap public pages with the shared Header and Footer components */}
         <Route element={<PublicLayout />}>
           <Route path='/' element={<HomePage />} />
+          <Route path='/doctors' element={<Doctors />} />
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
           <Route path='/forgot-password' element={<ForgotPassword />} />
@@ -56,20 +58,26 @@ return (
           <Route element={<ProtectedRoute roles={['patient']} />}>
           </Route>
           <Route path='*' element={<NotFound />} />
+
         </Route>
 
         {/* Restricts all patient dashboard pages to users with the patient role. */}
         <Route element={<ProtectedRoute roles={['patient']} />}>
           <Route path='/patient' element={<DashboardLayout role='patient' />}>
-
+            <Route index element={<PatientOverview />} />
+            <Route path="appointments" element={<PatientAppointments />} />
+            <Route path="notes" element={<PatientNotes />} />
+            <Route path="payments" element={<PatientPayments />} />
           </Route>
-
         </Route>
 
         {/* Restricts all doctor dashboard pages to users with the doctor role. */}
         <Route element={<ProtectedRoute roles={['doctor']} />}>
           <Route path='/doctor' element={<DashboardLayout role='doctor' />}>
-
+              <Route index element={<DoctorOverview />} />
+            <Route path="schedule" element={<DoctorSchedule />} />
+            <Route path="profile" element={<DoctorProfilePage />} />
+            <Route path="earnings" element={<DoctorEarnings />} />
           </Route>
 
         </Route>
@@ -87,4 +95,3 @@ return (
 }
 
 export default App
- 

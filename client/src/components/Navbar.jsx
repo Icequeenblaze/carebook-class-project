@@ -5,7 +5,7 @@ function Navbar() {
     return (
         <>
             <div>
-                <Link to={""} className='link'>Find a Doctor</Link>
+                <Link to={"/doctors"} className='link'>Find a Doctor</Link>
                 <Link to={""} className='link'>Specialties</Link>
                 <Link to={""} className='link'>How it Works</Link>
                 <Link to={""} className='link'>For Doctors</Link>
