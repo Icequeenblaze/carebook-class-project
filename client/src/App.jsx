@@ -17,7 +17,9 @@ import DashboardLayout from './pages/dashboards/layout/DashboardLayout.jsx'
 import "./App.css";
 import { PatientOverview, PatientAppointments, PatientNotes, PatientPayments } from './pages/Dashboards/PatientDashboard.jsx'
 import { DoctorEarnings, DoctorOverview, DoctorProfilePage, DoctorSchedule } from './pages/dashboards/DoctorDashboard.jsx'
+import { AdminAppointments, AdminDoctors, AdminOverview, AdminPayments, AdminUsers } from './pages/dashboards/AdminDashboard.jsx'
 import Doctors from './pages/Doctors.jsx'
+import DoctorProfile from './pages/DoctorProfile.jsx'
 
 function DashboardRedirect() {
   const { user } = useAuth();
@@ -44,7 +46,8 @@ function App() {
         {/*Wrap public pages with the shared Header and Footer components */}
         <Route element={<PublicLayout />}>
           <Route path='/' element={<HomePage />} />
-          <Route path='/doctors' element={<Doctors />} />
+          <Route path='doctors' element={<Doctors />} />
+          <Route path='/doctors/:id' element={<DoctorProfile />} />
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
           <Route path='/forgot-password' element={<ForgotPassword />} />
@@ -79,12 +82,21 @@ function App() {
             <Route path="profile" element={<DoctorProfilePage />} />
             <Route path="earnings" element={<DoctorEarnings />} />
           </Route>
-
         </Route>
 
         {/* Restricts all admin dashboard pages to users with the admin role. */}
         <Route element={<ProtectedRoute roles={['admin']} />}>
           <Route path='/admin' element={<DashboardLayout role='admin' />}>
+          {/* shows the admin dashboard overview */}
+          <Route index element={<AdminOverview/>} />
+          {/* Let the admin review and manage doctor accounts */}
+          <Route path='doctors' element={<AdminDoctors/>} />
+          {/* let's the admin manage user accounts */}
+          <Route path='users' element={<AdminUsers/>} />
+          {/* Let's the admin review and manage appointments */}
+          <Route path='appointments' element={<AdminAppointments />} />
+          {/* Let's the admin review and manage payments */}
+          <Route path='payments' element={<AdminPayments />} />
           </Route>
 
         </Route>
